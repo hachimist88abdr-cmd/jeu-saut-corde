@@ -1,0 +1,29 @@
+let level = 1;
+
+const storyLevels = [
+  "Tu fais la connaissance d’une fille ❤️",
+  "Vous êtes fiancés 💍",
+  "Vous vous mariez 👰🤵",
+  "Vous avez des enfants 👶👶"
+]; function updateLevel() {
+  let newLevel = Math.min(Math.floor(score / 10) + 1, storyLevels.length);
+  if (newLevel !== level) {
+    level = newLevel;
+    showStoryMessage(storyLevels[level - 1]);
+  }
+} let storyTimer = 0;
+let currentStory = "";
+
+function showStoryMessage(text) {
+  currentStory = text;
+  storyTimer = 180; // durée d'affichage
+} updateLevel();
+
+if (storyTimer > 0) {
+  ctx.fillStyle = "rgba(0,0,0,0.7)";
+  ctx.fillRect(50, 90, 400, 60);
+  ctx.fillStyle = "#fff";
+  ctx.font = "16px Arial";
+  ctx.fillText(currentStory, 80, 130);
+  storyTimer--;
+}
